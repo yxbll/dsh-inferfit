@@ -1,0 +1,116 @@
+{
+  "schema": "inferfit-compare-v1",
+  "version": "demo",
+  "created": "2026-01-01T00:00:00Z",
+  "plan": {
+    "model": "Demo-7B-Q4.gguf",
+    "mode": "gguf",
+    "threads": 8,
+    "input": 512,
+    "output": 128,
+    "repeats": 3,
+    "batch": 512,
+    "gpu_layers": 0,
+    "warmup": true
+  },
+  "identity": {
+    "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "size": 4000000000
+  },
+  "targets": [
+    {
+      "label": "Atlas",
+      "hardware": {
+        "cpu": "Demo",
+        "gpu": "",
+        "ram_gib": null
+      },
+      "backend": {
+        "build_commit": "demo",
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": false
+      },
+      "trials": [
+        {
+          "run": 1,
+          "decode_tps": 24,
+          "prefill_tps": 105
+        },
+        {
+          "run": 2,
+          "decode_tps": 23,
+          "prefill_tps": 104
+        },
+        {
+          "run": 3,
+          "decode_tps": 25,
+          "prefill_tps": 108
+        }
+      ]
+    },
+    {
+      "label": "Birch",
+      "hardware": {
+        "cpu": "Demo",
+        "gpu": "",
+        "ram_gib": null
+      },
+      "backend": {
+        "build_commit": "demo",
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": false
+      },
+      "trials": [
+        {
+          "run": 1,
+          "decode_tps": 30,
+          "prefill_tps": 126
+        },
+        {
+          "run": 2,
+          "decode_tps": 31,
+          "prefill_tps": 124
+        },
+        {
+          "run": 3,
+          "decode_tps": 29,
+          "prefill_tps": 125
+        }
+      ]
+    },
+    {
+      "label": "Cedar",
+      "hardware": {
+        "cpu": "Demo",
+        "gpu": "",
+        "ram_gib": null
+      },
+      "backend": {
+        "build_commit": "demo",
+        "type_k": "f16",
+        "type_v": "f16",
+        "flash_attn": false
+      },
+      "trials": [
+        {
+          "run": 1,
+          "decode_tps": 18,
+          "prefill_tps": 142
+        },
+        {
+          "run": 2,
+          "decode_tps": 20,
+          "prefill_tps": 143
+        },
+        {
+          "run": 3,
+          "decode_tps": 19,
+          "prefill_tps": 141
+        }
+      ]
+    }
+  ]
+}
