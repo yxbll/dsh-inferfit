@@ -2,3 +2,13 @@ node_modules/
 *.tgz
 *.zip
 .DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.local.json
+*.sqlite3
+*.jsonl
+*.log
+dist/
+workspace/
+.env*

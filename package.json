@@ -1,9 +1,14 @@
 {
   "name": "dsh-inferfit",
-  "version": "0.1.0",
-  "description": "Review LLM inference reports locally in DeepSeek Harness.",
+  "version": "0.2.0-beta",
+  "description": "InferFit Studio for DeepSeek Harness. Monitor local and SSH hardware, estimate electricity costs and compare LLM inference results.",
   "type": "module",
   "license": "Apache-2.0",
+  "author": "yxbll",
+  "keywords": ["dsh-plugin","deepseek-harness","inferfit","inference","telemetry"],
+  "engines": {
+    "dsh": ">=0.4.0-rc.2"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yxbll/dsh-inferfit.git"
@@ -17,13 +22,27 @@
   },
   "files": [
     "index.js",
+    "runtime.js",
     "client.js",
     "cordis.patch.yml",
     "example.json",
-    "preview.html"
+    "preview.html",
+    "offline.js",
+    "README.en.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "engine/*.py",
+    "engine/vendor/**/*.py",
+    "engine/vendor/inferfit/memory_kernel.c",
+    "engine/vendor/LICENSE",
+    "engine/vendor/__main__.py",
+    "NOTICE",
+    "icon.svg"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node tools/build.cjs",
+    "verify": "node tools/build.cjs --check && node --test"
   },
   "dsh": {
     "bundle": {
@@ -32,8 +51,13 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-ui-plugin-manager"
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
       ]
     }
-  }
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "icon": "./icon.svg"
 }

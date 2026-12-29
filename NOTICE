@@ -1,0 +1,8 @@
+InferFit Studio for DeepSeek Harness
+
+engine/vendor contains a selection of Apache-2.0 licensed InferFit source files,
+unmodified except for platform line endings, from the public distribution
+https://github.com/yxbll/InferFit/tree/0c849d9a478b776fdb7413f3d5d6bb8e52378b8a
+The corresponding license is included at engine/vendor/LICENSE.
+No model weights, inference binaries or Python runtime are bundled.
+The Web client uses React from the DeepSeek Harness runtime.

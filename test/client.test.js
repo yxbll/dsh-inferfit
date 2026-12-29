@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8')
-const code = read('client.js')
+const code = read('offline.js')
 const scope = {module:{exports:{}}}
 runInNewContext(code,scope)
 const {analyze,demo} = scope.module.exports
@@ -15,7 +15,7 @@ const api = () => ({
     prompt_tokens:10,output_tokens:50,finish:'length',cached_tokens:null,prompt_evaluated:10}]}))
 })
 
-test('bundle registers a Web tab with a matching client ID',()=>{
+test('standalone viewer retains its compatible tab ID',()=>{
   const manifest=JSON.parse(read('package.json'))
   assert.match(read(manifest.dsh.bundle.patch),/name: dsh-inferfit/)
   let entry, registered
